@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HealthGate AI | Professional NGO Portal</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="auth-gate" class="overlay">
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button id="t-login" class="active" onclick="toggleAuth('login')">
+            Login
+          </button>
+          <button id="t-signup" onclick="toggleAuth('signup')">Sign Up</button>
+        </div>
+        <div class="auth-body">
+          <h2 id="auth-title">Welcome Back</h2>
+          <input type="text" id="u-name" placeholder="Username" />
+          <input type="password" id="u-pass" placeholder="Password" />
+          <button class="btn-primary" id="auth-btn" onclick="handleAuth()">
+            Access Portal
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="app" class="hidden">
+      <nav class="navbar">
+        <div class="brand">
+          <i class="fa-solid fa-house-medical"></i> HealthGate <span>AI</span>
+        </div>
+        <div class="user-profile">
+          <span id="display-user">User</span>
+          <button onclick="location.reload()" class="logout-btn">
+            <i class="fa-solid fa-power-off"></i>
+          </button>
+        </div>
+      </nav>
+
+      <main class="container">
+        <div class="dashboard-grid">
+          <section class="glass-card">
+            <div class="card-header">
+              <i class="fa-solid fa-id-card"></i> Case Registration
+            </div>
+            <form id="case-form">
+              <input type="text" id="p-name" placeholder="Full Name" required />
+              <select id="p-role">
+                <option value="Patient">Patient (Needs Help)</option>
+                <option value="Volunteer">Volunteer (Ready to Help)</option>
+              </select>
+              <textarea
+                id="p-msg"
+                rows="4"
+                placeholder="Briefly describe the medical condition or skills..."
+                required
+              ></textarea>
+              <button type="submit" class="btn-action">
+                Submit & Generate ID
+              </button>
+            </form>
+            <div id="id-alert" class="hidden"></div>
+          </section>
+
+          <section class="glass-card chat-section">
+            <div class="card-header">
+              <i class="fa-solid fa-robot"></i> AI Triage Assistant
+            </div>
+            <div id="chat-logs">
+              <div class="bot-msg">
+                Hello! I am your AI assistant. How can I help you today?
+              </div>
+            </div>
+            <div class="chat-input-row">
+              <input
+                type="text"
+                id="chat-input"
+                placeholder="Type your symptoms (e.g., Stomach pain)..."
+              />
+              <button onclick="callAI()">
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <section class="glass-card tracker-full">
+          <div class="card-header">
+            <i class="fa-solid fa-magnifying-glass-location"></i> Status Tracker
+          </div>
+          <div class="tracker-ui">
+            <input
+              type="text"
+              id="track-id"
+              placeholder="Paste your Case ID here..."
+            />
+            <button onclick="trackCase()">Search Database</button>
+          </div>
+          <div id="track-details" class="hidden"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
